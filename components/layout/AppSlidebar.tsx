@@ -41,11 +41,7 @@ const items = [
     url: "/tasks",
     icon: CheckSquare,
   },
-  {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
-  },
+
 ];
 
 export function AppSidebar() {
@@ -63,13 +59,11 @@ export function AppSidebar() {
         
         <SidebarGroup>
 
-          <SidebarGroupLabel className="space-y-3 text-white">
-            Workspace
-          </SidebarGroupLabel>
+         
 
           <SidebarGroupContent>
 
-            <SidebarMenu className="space-y-2">
+            <SidebarMenu className="space-y-2 pt-10">
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
 
@@ -89,6 +83,15 @@ export function AppSidebar() {
 
                 </SidebarMenuItem>
               ))}
+              <SidebarMenuButton className="mt-60">
+            <a
+              href="/settings"
+              className="flex  gap-3"
+            >
+              <Settings className="size-5" />
+              <span>Settings</span>
+            </a>
+          </SidebarMenuButton>
             </SidebarMenu>
 
           </SidebarGroupContent>
