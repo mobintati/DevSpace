@@ -6,6 +6,7 @@ import {
   GitBranch,
   CheckSquare,
   Settings,
+  BriefcaseBusiness
 } from "lucide-react";
 
 
@@ -41,6 +42,11 @@ const items = [
     url: "/tasks",
     icon: CheckSquare,
   },
+   {
+    title: "Portfolio",
+    url: "/portfolio",
+    icon:  BriefcaseBusiness,
+  },
 
 ];
 
@@ -50,11 +56,12 @@ export function AppSidebar() {
       <SidebarContent className="space-y-2 bg-[#0B1120] text-white">
 
         
-        <div className="px-4 py-6">
+        <div className="px-4 flex space-x-0.5    py-6">
+            <img width={25} src="/devspace.png"/> 
           <h1 className="text-xl font-bold">
             DevSpace
           </h1>
-        </div>
+        </div>         
 
         
         <SidebarGroup>
@@ -83,7 +90,7 @@ export function AppSidebar() {
 
                 </SidebarMenuItem>
               ))}
-              <SidebarMenuButton className="mt-60">
+              <SidebarMenuButton className="mt-50">
             <a
               href="/settings"
               className="flex  gap-3"
