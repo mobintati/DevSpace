@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
+import Providers from "./providers";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppSidebar } from "@/components/layout/AppSlidebar";
@@ -47,7 +47,7 @@ export default function RootLayout({
           <SidebarProvider>
             <AppSidebar  />
             <main className="flex-1">
-              {children}
+               <Providers>{children}</Providers>
             </main>
           </SidebarProvider>
         </TooltipProvider>
