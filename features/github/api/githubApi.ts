@@ -1,30 +1,28 @@
 
+
+
+
 import { GithubProfile, GithubRepository } from "../types/github.types";
 
-
-const GITHUB_USERNAME = "octocat";
-
+// Get GitHub Profile
 export async function getGithubProfile(): Promise<GithubProfile> {
-  const res = await fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}`
-  );
+  const res = await fetch("/api/github/profile");
 
   if (!res.ok) {
     throw new Error("Failed to fetch GitHub profile");
   }
 
   return res.json();
-}      
+}
 
+// Get GitHub Repositories
 export async function getGithubRepositories(): Promise<GithubRepository[]> {
-  const res = await fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=10`
-  );
+  const res = await fetch("/api/github/repositories");
 
   if (!res.ok) {
     throw new Error("Failed to fetch GitHub repositories");
-
   }
 
   return res.json();
 }
+

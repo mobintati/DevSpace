@@ -1,34 +1,84 @@
-import React from 'react'
-import { Search } from 'lucide-react';
-import { Moon } from 'lucide-react';
-import { Bell } from 'lucide-react';
-import { CircleUserRound } from 'lucide-react';
 
-function header() {
+"use client";
+
+import React from "react";
+import {
+    Search,
+    Moon,
+    Sun,
+    Bell,
+    CircleUserRound,
+} from "lucide-react";
+
+import {
+    useThemeStore,
+    type ThemeState,
+} from "../../storee/themeStore";
+
+function Header() {
+    const theme = useThemeStore(
+        (state: ThemeState) => state.theme
+    );
+
+    const toggleTheme = useThemeStore(
+        (state: ThemeState) => state.toggleTheme
+    );
+
     return (
-        <div className='pt-3 pl-5 flex justify-between'>
-            <div>
-                <div className="relative w-120">
-                    <Search color="white" className="absolute left-3 top-1/2 -translate-y-1/2" width={17} />
+        <div className="flex h-15 justify-between bg-background text-foreground pt-3 pl-5 max-sm:flex-col max-sm:justify-center max-sm:space-y-2">
+
+            {/* Search */}
+            <div className="max-sm:mt-5">
+                <div className="relative max-sm:mt-2 lg:w-120">
+                    <Search
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                        width={17}
+                    />
 
                     <input
-                        className="w-full rounded-lg bg-[#0B1120] py-2 pl-10 pr-3 text-white outline-none"
-                        type="text" placeholder="Search anything..." />
+                        className="w-full rounded-lg border border-border bg-white dark:bg-[#0B1120] py-2 pl-10 pr-3 text-foreground placeholder:text-muted-foreground outline-none max-lg:w-100 max-md:w-80 max-sm:w-70"
+                        type="text"
+                        placeholder="Search anything..."
+                    />
                 </div>
             </div>
 
+            {/* Actions */}
+            <div className="flex pr-3">
+                <div className="flex items-center space-x-4">
 
-            <div className='flex pr-3'>
-                <div className='flex space-x-4'>
-                    <Moon color='white' />
-                    <Bell color='white' />
-                    <CircleUserRound color='white' />
+                    {/* Theme Toggle */}
+                    <button
+                        onClick={toggleTheme}
+                        className="rounded-lg p-2 transition hover:bg-accent"
+                        aria-label="Toggle theme"
+                    >
+                        {theme === "dark" ? (
+                            <Sun className="text-foreground" size={20} />
+                        ) : (
+                            <Moon className="text-foreground" size={20} />
+                        )}
+                    </button>
+
+                    {/* Notifications */}
+                    <button className="rounded-lg p-2 transition hover:bg-accent">
+                        <Bell className="text-foreground" size={20} />
+                    </button>
+
+                    {/* User */}
+                    <button className="rounded-lg p-2 transition hover:bg-accent">
+                        <CircleUserRound
+                            className="text-foreground"
+                            size={20}
+                        />
+                    </button>
 
                 </div>
             </div>
 
         </div>
-    )
+    );
 }
 
-export default header
+export default Header;
+

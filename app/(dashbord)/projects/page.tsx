@@ -1,17 +1,19 @@
+
 "use client";
-import React from 'react'
-import { useState } from "react";
+
+import React, { useState } from "react";
 import Header from "@/components/layout/Header";
-import { Plus } from 'lucide-react';
-import { Search } from 'lucide-react';
-import { useProjects } from '@/features/projects/hooks/userprojects';
-import ProjectCard from '@/features/projects/components/ProjectCard';
+import { Plus, Search } from "lucide-react";
+import { useProjects } from "@/features/projects/hooks/userprojects";
+import ProjectCard from "@/features/projects/components/ProjectCard";
 
 function page() {
     const { data, isLoading, isError } = useProjects();
-    const [search, setSearch] = useState("")
+
+    const [search, setSearch] = useState("");
     const [selectedLanguage, setSelectedLanguage] = useState("all");
     const [sortBy, setSortBy] = useState("updated");
+
     const languages = [
         ...new Set(
             data
@@ -19,6 +21,7 @@ function page() {
                 .filter((language): language is string => Boolean(language))
         ),
     ];
+
     const filteredProjects = data?.filter((project) => {
         const query = search.trim().toLowerCase();
 
@@ -33,6 +36,7 @@ function page() {
 
         return matchesSearch && matchesLanguage;
     });
+
     const sortedProjects = [...(filteredProjects ?? [])].sort((a, b) => {
         switch (sortBy) {
             case "stars":
@@ -49,36 +53,33 @@ function page() {
                 );
         }
     });
-    // if (isLoading) {
-    //     return <p className="text-gray-400">Loading projects...</p>;
-    // }
 
-    // if (isError) {
-    //     return <p className="text-red-400">Failed to load projects.</p>;
-    // }
     return (
-        <div className='h-full bg-[#070B14]'>
-            <div>
-                <Header />
-            </div>
-            <div className='pl-5 pt-5  flex justify-between'>
-                <div className='space-y-2'>
-                    <h1 className='text-xl text-white'>Projects</h1>
-                    <p className='text-[#94a3b8] '>manuge and spetore your project</p>
+        <div className="min-h-screen bg-white text-[#0F172A] dark:bg-[#070B14] dark:text-white">
+            <Header />
+
+            <div className="md:flex md:justify-between max-md:flex max-md:flex-col  pl-5 pt-5">
+                <div className="space-y-2">
+                    <h1 className="text-xl max-md:pt-3">Projects</h1>
+
+                    <p className="text-[#64748b] max-sm:px-1 dark:text-[#94a3b8]">
+                        manuge and spetore your project
+                    </p>
                 </div>
+
                 <div>
-                    <button className='bg-blue-500  px-4 flex justify-center items-center py-3 text-sm rounded-lg mr-3 text-white'>  <Plus width={20} /> new project</button>
+                    <button className="mr-3 max-md:mt-5 flex items-center justify-center rounded-lg bg-blue-500 px-4 py-3 text-sm text-white max-sm:h-10">
+                        <Plus width={20} />
+                        new project
+                    </button>
                 </div>
-
             </div>
 
-
-
-            <div className="ml-5 mt-10 flex flex-wrap items-center gap-3">
+            <div className="ml-5 mt-10 flex  flex-wrap items-center gap-3">
                 <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full max-w-xl rounded-lg border border-white/10 bg-[#0B1120] py-2.5 px-3 text-white outline-none focus:border-blue-500"
+                    className="w-full max-md:w-100 max-sm:w-50 max-w-xl rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[#0F172A] outline-none placeholder:text-gray-400 focus:border-blue-500 dark:border-white/10 dark:bg-[#0B1120] dark:text-white"
                     type="text"
                     placeholder="Search projects..."
                 />
@@ -86,7 +87,7 @@ function page() {
                 <select
                     value={selectedLanguage}
                     onChange={(e) => setSelectedLanguage(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#0B1120] px-4 py-2.5 text-sm text-white outline-none"
+                    className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-[#0F172A] outline-none dark:border-white/10 dark:bg-[#0B1120] dark:text-white"
                 >
                     <option value="all">All Languages</option>
 
@@ -100,7 +101,7 @@ function page() {
                 <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#0B1120] px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+                    className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-[#0F172A] outline-none focus:border-blue-500 dark:border-white/10 dark:bg-[#0B1120] dark:text-white"
                 >
                     <option value="updated">Recently Updated</option>
                     <option value="stars">Most Stars</option>
@@ -109,20 +110,27 @@ function page() {
             </div>
 
             <div className="ml-5 mr-5 mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {filteredProjects && filteredProjects.length > 0 ? (
+                {isLoading ? (
+                    <p className="col-span-full text-slate-500 dark:text-gray-400">
+                        Loading projects...
+                    </p>
+                ) : isError ? (
+                    <p className="col-span-full text-red-500 dark:text-red-400">
+                        Failed to load projects.
+                    </p>
+                ) : filteredProjects && filteredProjects.length > 0 ? (
                     sortedProjects.map((project) => (
                         <ProjectCard key={project.id} project={project} />
                     ))
-                    
                 ) : (
-                    <div className="col-span-full flex flex-col items-center justify-center rounded-xl border border-white/10 bg-[#0B1120] py-16 text-center">
+                    <div className="col-span-full flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 py-16 text-center dark:border-white/10 dark:bg-[#0B1120]">
                         <Search size={32} className="mb-4 text-gray-500" />
 
-                        <h3 className="text-base font-semibold text-white">
+                        <h3 className="text-base font-semibold text-[#0F172A] dark:text-white">
                             No projects found
                         </h3>
 
-                        <p className="mt-2 text-sm text-gray-400">
+                        <p className="mt-2 text-sm text-slate-500 dark:text-gray-400">
                             Try searching with a different name, description, or language.
                         </p>
 
@@ -137,15 +145,9 @@ function page() {
                     </div>
                 )}
             </div>
-
-
-
-
-
-
         </div>
-
-    )
+    );
 }
 
-export default page
+export default page;
+

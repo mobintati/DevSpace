@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -6,16 +7,14 @@ import {
   GitBranch,
   CheckSquare,
   Settings,
-  BriefcaseBusiness
+  BriefcaseBusiness,
 } from "lucide-react";
-
 
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -32,7 +31,7 @@ const items = [
     url: "/projects",
     icon: FolderKanban,
   },
-    {
+  {
     title: "Github",
     url: "/github",
     icon: GitBranch,
@@ -42,67 +41,60 @@ const items = [
     url: "/tasks",
     icon: CheckSquare,
   },
-   {
+  {
     title: "Portfolio",
     url: "/portfolio",
-    icon:  BriefcaseBusiness,
+    icon: BriefcaseBusiness,
   },
-
 ];
 
 export function AppSidebar() {
   return (
     <Sidebar>
-      <SidebarContent className="space-y-2 bg-[#0B1120] text-white">
+      <SidebarContent className="space-y-2  bg-sidebar text-sidebar-foreground">
 
-        
-        <div className="px-4 flex space-x-0.5    py-6">
-            <img width={25} src="/devspace.png"/> 
+
+        <div className="flex items-center space-x-1 px-4 py-6">
+          <img width={25} src="/devspace.png" alt="DevSpace logo" />
+
           <h1 className="text-xl font-bold">
             DevSpace
           </h1>
-        </div>         
+        </div>
 
-        
         <SidebarGroup>
-
-         
-
           <SidebarGroupContent>
-
             <SidebarMenu className="space-y-2 pt-10">
+
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-
-                  <SidebarMenuButton 
-                  >
+                  <SidebarMenuButton>
                     <a
                       href={item.url}
                       className="flex items-center gap-3"
                     >
                       <item.icon className="size-5" />
-
-                      <span>
-                        {item.title}
-                      </span>
+                      <span>{item.title}</span>
                     </a>
                   </SidebarMenuButton>
-
                 </SidebarMenuItem>
               ))}
-              <SidebarMenuButton className="mt-50">
-            <a
-              href="/settings"
-              className="flex  gap-3"
-            >
-              <Settings className="size-5" />
-              <span>Settings</span>
-            </a>
-          </SidebarMenuButton>
+
+
+              <SidebarMenuItem className="mt-50">
+                <SidebarMenuButton>
+                  <a
+                    href="/settings"
+                    className="flex items-center gap-3"
+                  >
+                    <Settings className="size-5" />
+                    <span>Settings</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
             </SidebarMenu>
-
           </SidebarGroupContent>
-
         </SidebarGroup>
 
       </SidebarContent>

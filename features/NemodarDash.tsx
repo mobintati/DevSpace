@@ -1,5 +1,7 @@
+
 "use client";
-import React from 'react'
+
+import React from "react";
 import {
   BarChart,
   Bar,
@@ -19,27 +21,24 @@ const data = [
   { day: "Sun", commits: 8 },
 ];
 
-
-
-
 function NemodarDash() {
   return (
-    <div className="rounded-2xl border border-[#17294a] bg-[#091426] p-6">
-      
+    <div className="rounded-2xl border border-[#e2e8f0] dark:border-[#17294a] bg-white dark:bg-[#091426] p-6">
+
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-[#0f172a] dark:text-white">
           Coding Activity
         </h2>
 
-        <button className="rounded-xl bg-[#101e35] px-4 py-2 text-sm text-gray-300">
+        <button className="rounded-xl bg-[#f1f5f9] dark:bg-[#101e35] px-4 py-2 text-sm text-gray-600 dark:text-gray-300">
           Last 7 days
           <span className="ml-2">⌄</span>
         </button>
       </div>
 
       {/* Chart */}
-      <div className="h-[280px] w-full">
+      <div className="h-[280px] w-full text-slate-500 dark:text-slate-400">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -52,20 +51,21 @@ function NemodarDash() {
           >
             <CartesianGrid
               vertical={false}
-              stroke="#14233d"
+              stroke="currentColor"
+              opacity={0.15}
             />
 
             <XAxis
               dataKey="day"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#64748b", fontSize: 12 }}
+              tick={{ fill: "currentColor", fontSize: 12 }}
             />
 
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#64748b", fontSize: 12 }}
+              tick={{ fill: "currentColor", fontSize: 12 }}
             />
 
             <Bar
@@ -80,7 +80,5 @@ function NemodarDash() {
     </div>
   );
 }
-  
 
-
-export default NemodarDash
+export default NemodarDash;
