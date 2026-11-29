@@ -1,7 +1,8 @@
 
 "use client";
-
 import React from "react";
+import { Menu } from 'lucide-react';
+import { SheetDemo } from "../ui/layout/SheetDemo";
 import {
     Search,
     Moon,
@@ -28,6 +29,7 @@ function Header() {
         <div className="flex h-15 justify-between bg-background text-foreground pt-3 pl-5 max-sm:flex-col max-sm:justify-center max-sm:space-y-2">
 
             {/* Search */}
+          
             <div className="max-sm:mt-5">
                 <div className="relative max-sm:mt-2 lg:w-120">
                     <Search
@@ -42,12 +44,16 @@ function Header() {
                     />
                 </div>
             </div>
+            
 
-            {/* Actions */}
             <div className="flex pr-3">
                 <div className="flex items-center space-x-4">
+                    <div className="pt-1.5 md:hidden ">
+                    <SheetDemo  />
+                    </div>
+                     
+                    
 
-                    {/* Theme Toggle */}
                     <button
                         onClick={toggleTheme}
                         className="rounded-lg p-2 transition hover:bg-accent"
@@ -60,12 +66,10 @@ function Header() {
                         )}
                     </button>
 
-                    {/* Notifications */}
                     <button className="rounded-lg p-2 transition hover:bg-accent">
                         <Bell className="text-foreground" size={20} />
                     </button>
 
-                    {/* User */}
                     <button className="rounded-lg p-2 transition hover:bg-accent">
                         <CircleUserRound
                             className="text-foreground"

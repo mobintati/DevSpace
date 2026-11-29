@@ -12,11 +12,12 @@ const page = () => {
         isError,
     } = useGithubRepositories();
 
+
     return (
-        <div className="min-h-screen bg-white text-[#0F172A] dark:bg-[#070B14] dark:text-white">
+        <div className="min-h-screen bg-white  text-[#0F172A] dark:bg-[#070B14] dark:text-white">
             <Header />
 
-            <div className="px-4.5 space-y-2 pt-5">
+            <div className="px-4.5 max-md:mt-5 space-y-2 pt-5">
 
                 {isPending && (
                     <p className="text-slate-500 dark:text-gray-400">
