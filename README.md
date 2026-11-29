@@ -4,6 +4,10 @@ A modern developer workspace built to bring GitHub activity, projects, tasks, an
 
 **Live Demo:** https://dev-space-lemon.vercel.app
 
+## Preview
+
+![DevSpace Dashboard](<Screenshot (148).png>)
+
 ## Overview
 
 DevSpace is a personal developer dashboard designed to provide a central place to organize and review development work. It connects to GitHub to display account and repository information and includes dedicated sections for managing projects, tasks, and a developer portfolio.
