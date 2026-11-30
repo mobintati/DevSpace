@@ -1,0 +1,104 @@
+name: Capture DevSpace Dashboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - "app/**"
+      - "components/**"
+      - "features/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/capture-dashboard.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build application
+        run: npm run build
+        env:
+          AUTH_SECRET: devspace-screenshot-secret-for-ci-only
+          AUTH_GITHUB_ID: screenshot-client-id
+          AUTH_GITHUB_SECRET: screenshot-client-secret
+          NEXTAUTH_URL: http://127.0.0.1:3000
+
+      - name: Start application
+        run: |
+          npm run start > /tmp/devspace.log 2>&1 &
+          echo $! > /tmp/devspace.pid
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:3000/login > /dev/null; then
+              echo "DevSpace is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/devspace.log
+          exit 1
+        env:
+          AUTH_SECRET: devspace-screenshot-secret-for-ci-only
+          AUTH_GITHUB_ID: screenshot-client-id
+          AUTH_GITHUB_SECRET: screenshot-client-secret
+          NEXTAUTH_URL: http://127.0.0.1:3000
+
+      - name: Capture dashboard
+        run: |
+          mkdir -p public/screenshots
+          node - <<'NODE'
+          const { chromium } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({
+              viewport: { width: 1440, height: 1100 },
+              deviceScaleFactor: 1,
+            });
+            await page.goto("http://127.0.0.1:3000/dashboard", {
+              waitUntil: "networkidle",
+              timeout: 90000,
+            });
+            await page.waitForTimeout(3500);
+            await page.screenshot({
+              path: "public/screenshots/devspace-dashboard.png",
+              fullPage: true,
+              animations: "disabled",
+            });
+            await browser.close();
+          })().catch((error) => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Commit dashboard screenshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/screenshots/devspace-dashboard.png
+          if git diff --cached --quiet; then
+            echo "Screenshot unchanged"
+          else
+            git commit -m "Add DevSpace dashboard screenshot"
+            git push
+          fi
