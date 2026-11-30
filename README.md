@@ -6,7 +6,7 @@ A modern developer workspace built to bring GitHub activity, projects, tasks, an
 
 ## Preview
 
-![GitHub Profile](https://raw.githubusercontent.com/mobintati/DevSpace/master/public/screenshots/github-profile.png)
+![DevSpace Dashboard](https://raw.githubusercontent.com/mobintati/DevSpace/master/public/screenshots/devspace-dashboard.png?v=46328672664)
 
 ## Overview
 
