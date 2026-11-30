@@ -81,7 +81,7 @@ export function AppSidebar() {
               ))}
 
 
-              <SidebarMenuItem className="mt-50">
+              <SidebarMenuItem className="mt-8">
                 <SidebarMenuButton>
                   <a
                     href="/settings"
