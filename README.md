@@ -8,6 +8,10 @@ A modern developer workspace built to bring GitHub activity, projects, tasks, an
 
 ![DevSpace Dashboard](https://raw.githubusercontent.com/mobintati/DevSpace/master/public/screenshots/devspace-dashboard.png?v=46328672664)
 
+### GitHub Integration
+
+![DevSpace GitHub](https://raw.githubusercontent.com/mobintati/DevSpace/master/public/screenshots/devspace-github.png)
+
 ## Overview
 
 DevSpace is a personal developer dashboard designed to provide a central place to organize and review development work. It connects to GitHub to display account and repository information and includes dedicated sections for managing projects, tasks, and a developer portfolio.
