@@ -127,6 +127,7 @@ const page = () => {
                         </button>
                     </div>
 
+
                     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
 
                         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-white/[0.08] dark:bg-[#0B111E]">
